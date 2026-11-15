@@ -246,18 +246,32 @@
       .tech-card .spec-list { margin-top: 14px; }
       .honest { margin-top: 14px; font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 10px; }
 
-      .gap-bars { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
-      .gap-row { margin-top: 22px; }
-      .gap-row:first-of-type { margin-top: 8px; }
-      .gap-row .glabel { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; flex-wrap: wrap; }
-      .gap-row .glabel b { font-family: "Archivo", sans-serif; font-size: 17px; }
-      .gap-row .glabel span { font-size: 13.5px; color: var(--muted); }
-      .gbar { height: 16px; background: var(--surface-2); border-radius: 3px; margin-top: 8px; overflow: hidden; }
-      .gbar i { display: block; height: 100%; background: var(--steel); border-radius: 3px; }
-      .gbar i.hot { background: var(--accent-bright); }
-      .gbar i.mars { background: var(--mars-bright); }
-      .trade, .chart-card, .phase-panel, .calc, .tbl-wrap, .tech-card, .gap-bars, .list-card { box-shadow: 0 12px 32px rgba(0, 0, 0, .32); }
-      .gap-row p { font-size: 15px; color: var(--ink-2); margin-top: 8px; max-width: 72ch; }
+      .gap-bars { display: grid; gap: 18px; }
+      .gap-row { --tone: var(--steel); --tone-bright: var(--steel-bright); --tone-soft: var(--steel-soft);
+        position: relative; overflow: hidden;
+        background: linear-gradient(155deg, var(--surface-2) 0%, var(--surface) 58%);
+        border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .32); }
+      .gap-row::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px;
+        background: linear-gradient(180deg, var(--tone-bright), var(--tone)); }
+      .gap-row.tone-gold { --tone: var(--accent); --tone-bright: var(--accent-bright); --tone-soft: var(--accent-soft); }
+      .gap-row.tone-mars { --tone: var(--mars); --tone-bright: var(--mars-bright); --tone-soft: #2e1503; }
+      .gchip { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--tone-bright); background: var(--tone-soft); border: 1px solid var(--tone);
+        padding: 4px 11px; border-radius: 999px; }
+      .grow-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px 22px; flex-wrap: wrap; margin-top: 14px; }
+      .gap-row h3 { font-family: "Archivo", sans-serif; font-size: 21px; font-weight: 700; line-height: 1.2; }
+      .gmeta { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
+      .gstat { text-align: right; }
+      .gstat b { font-family: "Archivo", sans-serif; font-size: clamp(27px, 4vw, 36px); font-weight: 800; line-height: 1; color: var(--tone-bright); white-space: nowrap; }
+      .gstat span { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+      .gbar { height: 20px; background: rgba(3, 1, 9, .55); border: 1px solid var(--line); border-radius: 999px; margin-top: 18px; overflow: hidden; }
+      .gbar i { display: block; height: 100%; min-width: 30px; border-radius: 999px;
+        background: linear-gradient(90deg, var(--tone), var(--tone-bright));
+        box-shadow: 0 0 18px var(--tone); }
+      .gap-row p { font-size: 15px; color: var(--ink-2); margin-top: 14px; max-width: 72ch; }
+      @media (max-width: 640px) { .gstat { text-align: left; } .gap-row { padding: 22px 20px; } }
+      .trade, .chart-card, .phase-panel, .calc, .tbl-wrap, .tech-card, .list-card { box-shadow: 0 12px 32px rgba(0, 0, 0, .32); }
 
       .list-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 22px; }
       .list-card ul { list-style: none; margin: 0; padding: 0; }
@@ -625,18 +639,39 @@
         </div>
         <div class="gap-bars">
           <div class="gap-row">
-            <div class="glabel"><b>The power plant, as designed</b><span>Push: 228–304 N · Trip: about 3½–4½ months</span></div>
+            <span class="gchip">As designed</span>
+            <div class="grow-top">
+              <div>
+                <h3>The power plant, as designed</h3>
+                <div class="gmeta">Push: 228–304 N · Trip: about 3½–4½ months</div>
+              </div>
+              <div class="gstat"><b>228–304</b><span>newtons of push</span></div>
+            </div>
             <div class="gbar"><i style="width:4%"></i></div>
             <p>The solid core of the plan. On its own it already roughly halves the normal Mars trip — and a powerful space power plant, better burst-power equipment, and a smarter coasting ship would each be useful results even if nothing else worked.</p>
           </div>
-          <div class="gap-row">
-            <div class="glabel"><b>The 4-month goal</b><span>Needs: about 290 N of push · about what the power plant gives</span></div>
-            <div class="gbar"><i class="hot" style="width:5%"></i></div>
+          <div class="gap-row tone-gold">
+            <span class="gchip">The goal</span>
+            <div class="grow-top">
+              <div>
+                <h3>The 4-month goal</h3>
+                <div class="gmeta">Needs: about 290 N of push · about what the power plant gives</div>
+              </div>
+              <div class="gstat"><b>≈290</b><span>newtons of push</span></div>
+            </div>
+            <div class="gbar"><i style="width:5%"></i></div>
             <p>This is the trip the power plant was designed for: a gentle push of 228–304 N the whole way gets to Mars in about 4 months — roughly half today's trip. The rule is still clear: first prove the ship's total weight and power add up on paper <em>and</em> in tests, before designing a crewed ship around it. Anything faster than this needs the new plasma engine (Step 4) to work far better than it does in the lab today.</p>
           </div>
-          <div class="gap-row">
-            <div class="glabel"><b>The 12-day stretch dream</b><span>Needs: about 29,000 N of push · about 100× the power plant</span></div>
-            <div class="gbar"><i class="mars" style="width:96%"></i></div>
+          <div class="gap-row tone-mars">
+            <span class="gchip">Stretch dream</span>
+            <div class="grow-top">
+              <div>
+                <h3>The 12-day stretch dream</h3>
+                <div class="gmeta">Needs: about 29,000 N of push · about 100× the power plant</div>
+              </div>
+              <div class="gstat"><b>≈29,000</b><span>newtons of push</span></div>
+            </div>
+            <div class="gbar"><i style="width:96%"></i></div>
             <p>For scale: that's about 700,000 times the push of the plasma engine in the lab today (which pushes about as hard as the weight of a sheet of paper). No power source for this exists yet in the plan. So it stays a research dream — clearly labelled, never sold as a plan.</p>
           </div>
         </div>
